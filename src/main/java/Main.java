@@ -1,9 +1,11 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        User[] users = new User[0];
+
+        ArrayList<User> users = new ArrayList<>();
         boolean running = true;
 
         while (running) {
@@ -19,8 +21,17 @@ public class Main {
                         System.out.print("Last name: ");
                         String lastName = scanner.nextLine().trim();
 
-                        System.out.print("Email (@gmail.com): ");
-                        String email = scanner.nextLine().trim();
+                        String email;
+                        while (true) {
+                            System.out.print("Email (@gmail.com): ");
+
+                            String input = scanner.nextLine().trim();
+                            if (input.indexOf('@') > 0 && input.endsWith("@gmail.com")  ) {
+                                email = input;
+                                break;
+                            }
+                            System.out.println("Invalid Gmail. Enter with @gmail.com.");
+                        }
 
                         String gender;
                         while (true) {
@@ -33,8 +44,16 @@ public class Main {
                             System.out.println("Invalid gender. Enter Male or Female.");
                         }
 
-                        System.out.print("Password: ");
-                        String password = scanner.nextLine();
+                        String password;
+                        while (true) {
+                            System.out.print("Password: ");
+                            String input = scanner.nextLine().trim();
+                            if (input.length() >= 6) {
+                                password = input;
+                                break;
+                            }
+                            System.out.println("Invalid password. Password must be 6 letters long.");
+                        }
 
                         users = AuthManager.register(users, firstName, lastName, email, gender, password);
                         System.out.println("Registered successfully.");
@@ -48,7 +67,7 @@ public class Main {
                         String email = scanner.nextLine().trim();
 
                         System.out.print("Password: ");
-                        String password = scanner.nextLine();
+                        String password = scanner.nextLine().trim();
 
                         User currentUser = AuthManager.login(users, email, password);
                         System.out.println("Logged in as: " + currentUser.getFirstName()
@@ -84,7 +103,7 @@ public class Main {
                 case "1", "add" -> {
                     try {
                         Product created = readNewProduct(scanner);
-                        Product[] updated = StoreManager.addProduct(currentUser.getProducts(), created);
+                        ArrayList<Product> updated = StoreManager.addProduct(currentUser.getProducts(), created);
                         currentUser.setProducts(updated);
                         System.out.println("Product added (ID: " + created.getId() + ").");
                     } catch (IllegalArgumentException e) {
@@ -98,7 +117,7 @@ public class Main {
                     try {
                         System.out.print("Enter product ID to delete: ");
                         int id = readInt(scanner);
-                        Product[] updated = StoreManager.deleteProductById(currentUser.getProducts(), id);
+                        ArrayList<Product> updated = StoreManager.deleteProductById(currentUser.getProducts(), id);
                         currentUser.setProducts(updated);
                         System.out.println("Deleted product with ID " + id + ".");
                     } catch (IllegalArgumentException e) {
@@ -117,7 +136,7 @@ public class Main {
                             System.out.print("Enter ID #" + (i + 1) + ": ");
                             ids[i] = readInt(scanner);
                         }
-                        Product[] updated = StoreManager.deleteProductsByIds(currentUser.getProducts(), ids);
+                        ArrayList<Product> updated = StoreManager.deleteProductsByIds(currentUser.getProducts(), ids);
                         currentUser.setProducts(updated);
                         System.out.println("Deleted matching products.");
                     } catch (IllegalArgumentException e) {
@@ -157,8 +176,20 @@ public class Main {
             System.out.print("Color: ");
             String color = scanner.nextLine().trim();
 
-            System.out.print("Is new (true/false): ");
-            boolean isNew = Boolean.parseBoolean(scanner.nextLine().trim());
+            boolean isNew;
+            while (true) {
+                System.out.print("Is new (yes/no): ");
+                String input = scanner.nextLine().trim();
+                if (input.equalsIgnoreCase("yes")) {
+                    isNew = true;
+                    break;
+                } else if (input.equalsIgnoreCase("no")) {
+                    isNew = false;
+                    break;
+                }else {
+                    System.out.println("Invalid choose. Yes/No");
+                }
+            }
 
             return new Device(name, description, price, brand, memory, color, isNew);
         } else {
@@ -167,19 +198,25 @@ public class Main {
     }
 
     private static int readInt(Scanner scanner) {
-        try {
-            return Integer.parseInt(scanner.nextLine().trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Expected a whole number.");
+        while (true){
+            try {
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Expected a whole number. Try again.");
+            }
         }
+
     }
 
     private static double readDouble(Scanner scanner) {
-        try {
-            return Double.parseDouble(scanner.nextLine().trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Expected a valid number.");
+        while (true){
+            try {
+                return Double.parseDouble(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Expected a valid number. Try again.");
+            }
         }
+
     }
 
     private static void printAuthMenu() {

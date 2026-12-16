@@ -1,9 +1,9 @@
-import java.util.Arrays;
+import java.util.ArrayList;
 
 public class AuthManager {
 
-    public static User[] register(
-            User[] users,
+    public static ArrayList<User> register(
+            ArrayList<User> users,
             String firstName,
             String lastName,
             String email,
@@ -13,14 +13,15 @@ public class AuthManager {
         CheckAccount.checkUniqueEmail(email, users);
         User newUser = new User(firstName, lastName, email, gender, password);
 
-        User[] base = (users == null) ? new User[0] : users;
-        User[] updated = Arrays.copyOf(base, base.length + 1);
-        updated[updated.length - 1] = newUser;
+        ArrayList<User> base = (users == null) ? new ArrayList<>() : users;
+        ArrayList<User> updated = new ArrayList<>(base);
+        updated.add(newUser);
+
         return updated;
     }
 
-    public static User login(User[] users, String email, String password) {
-        if (users == null || users.length == 0) {
+    public static User login(ArrayList<User> users, String email, String password) {
+        if (users == null || users.isEmpty()) {
             throw new IllegalArgumentException("No registered users yet.");
         }
         if (email == null || email.isBlank() || password == null) {

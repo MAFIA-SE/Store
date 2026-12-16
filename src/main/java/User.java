@@ -1,4 +1,4 @@
-import java.util.Arrays;
+import java.util.ArrayList;
 
 public class User {
     private final int id;
@@ -7,7 +7,7 @@ public class User {
     private String email;
     private String gender;
     private String password;
-    private Product[] products = new Product[]{};
+    private ArrayList<Product> products = new ArrayList<>();
 
     public User(String firstName, String lastName, String email, String gender, String password) {
         this.id = GeneratorId.generateUserId();
@@ -22,13 +22,11 @@ public class User {
         if (product == null) {
             throw new IllegalArgumentException("Product cannot be null.");
         }
-        Product[] updated = Arrays.copyOf(products, products.length + 1);
-        updated[updated.length - 1] = product;
-        this.products = updated;
+        this.products.add(product);
     }
 
     public void showProducts() {
-        if (products.length == 0) {
+        if (products.isEmpty()) {
             System.out.println("No products in this account yet.");
             return;
         }
@@ -83,11 +81,11 @@ public class User {
         this.password = password;
     }
 
-    public Product[] getProducts() {
+    public ArrayList<Product> getProducts() {
         return products;
     }
 
-    public void setProducts(Product[] products) {
+    public void setProducts(ArrayList<Product> products) {
         if (products == null) {
             throw new IllegalArgumentException("Products array cannot be null.");
         }
@@ -102,7 +100,7 @@ public class User {
                 ", lastName='" + lastName + '\'' +
                 ", email='" + email + '\'' +
                 ", gender='" + gender + '\'' +
-                ", productsCount=" + products.length +
+                ", productsCount=" + products.size() +
                 '}';
     }
 }

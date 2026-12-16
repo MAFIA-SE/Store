@@ -1,21 +1,21 @@
-import java.util.Arrays;
+import java.util.ArrayList;
 
 public class StoreManager {
 
     // 1. Add new Product
-    public static Product[] addProduct(Product[] products, Product newProduct) {
+    public static ArrayList<Product> addProduct(ArrayList<Product> products, Product newProduct) {
         if (newProduct == null) {
             throw new IllegalArgumentException("Product cannot be null.");
         }
-        Product[] base = (products == null) ? new Product[0] : products;
-        Product[] updated = Arrays.copyOf(base, base.length + 1);
-        updated[updated.length - 1] = newProduct;
+        ArrayList<Product> base = (products == null) ? new ArrayList<>() : products;
+        ArrayList<Product> updated = new ArrayList<>(base);
+        updated.add(newProduct);
         return updated;
     }
 
     // 2. Get all Products
-    public static void printAllProducts(Product[] products) {
-        if (products == null || products.length == 0) {
+    public static void printAllProducts(ArrayList<Product> products) {
+        if (products == null || products.isEmpty()) {
             System.out.println("No products found.");
             return;
         }
@@ -27,8 +27,8 @@ public class StoreManager {
     }
 
     // 3. Get all Book
-    public static void printAllBooks(Product[] products) {
-        if (products == null || products.length == 0) {
+    public static void printAllBooks(ArrayList<Product> products) {
+        if (products == null || products.isEmpty()) {
             System.out.println("No books found.");
             return;
         }
@@ -45,8 +45,8 @@ public class StoreManager {
     }
 
     // 4. Get all Device
-    public static void printAllDevices(Product[] products) {
-        if (products == null || products.length == 0) {
+    public static void printAllDevices(ArrayList<Product> products) {
+        if (products == null || products.isEmpty()) {
             System.out.println("No devices found.");
             return;
         }
@@ -63,53 +63,45 @@ public class StoreManager {
     }
 
     // 5. Delete product by ID
-    public static Product[] deleteProductById(Product[] products, int targetId) {
-        if (products == null || products.length == 0) {
-            return new Product[0];
+    public static ArrayList<Product> deleteProductById(ArrayList<Product> products, int targetId) {
+        if (products == null || products.isEmpty()) {
+            return new ArrayList<>();
         }
 
-        int matchCount = 0;
+        boolean found = false;
+        ArrayList<Product> updated = new ArrayList<>();
+
         for (Product product : products) {
-            if (product != null && product.getId() == targetId) {
-                matchCount++;
+            if (product == null) {
+                continue;
             }
-        }
+            if (product.getId() == targetId){
+                found = true;
+            }else {
+                updated.add(product);
+            }
 
-        if (matchCount == 0) {
+        }
+        if (!found) {
             throw new IllegalArgumentException("Product with ID " + targetId + " not found.");
-        }
-
-        Product[] updated = new Product[products.length - matchCount];
-        int index = 0;
-        for (Product product : products) {
-            if (product != null && product.getId() != targetId) {
-                updated[index++] = product;
-            }
         }
         return updated;
     }
 
     // 6. Delete products by IDs
-    public static Product[] deleteProductsByIds(Product[] products, int[] targetIds) {
-        if (products == null || products.length == 0) {
-            return new Product[0];
+    public static ArrayList<Product> deleteProductsByIds(ArrayList<Product> products, int[] targetIds) {
+        if (products == null || products.isEmpty()) {
+            return new ArrayList<>();
         }
         if (targetIds == null || targetIds.length == 0) {
-            return Arrays.copyOf(products, products.length);
+            return new ArrayList<>(products);
         }
 
-        int keptCount = 0;
-        for (Product product : products) {
-            if (product != null && !containsId(targetIds, product.getId())) {
-                keptCount++;
-            }
-        }
+        ArrayList<Product> updated = new ArrayList<>();
 
-        Product[] updated = new Product[keptCount];
-        int index = 0;
         for (Product product : products) {
             if (product != null && !containsId(targetIds, product.getId())) {
-                updated[index++] = product;
+                updated.add(product);
             }
         }
         return updated;

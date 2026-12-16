@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class CheckAccount {
 
     public static void checkGmail(String gmail) {
@@ -10,7 +12,7 @@ public class CheckAccount {
         }
     }
 
-    public static void checkUniqueEmail(String email, User[] users) {
+    public static void checkUniqueEmail(String email, ArrayList<User> users) {
         if (email == null || users == null) {
             return;
         }
